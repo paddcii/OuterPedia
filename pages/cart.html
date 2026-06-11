@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Keranjang – OuterPedia</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/components.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+
+  <!-- TOP BAR -->
+  <div class="topbar">
+    <span><i class="fa fa-tag"></i> Gratis Ongkir + Promo Spesial Belanja di Aplikasi &rarr;</span>
+    <div class="topbar-links">
+      <a href="#">Tentang OuterPedia</a>
+      <a href="#">Seller Center</a>
+      <a href="#">Promo</a>
+    </div>
+  </div>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="navbar-inner">
+      <a href="../index.html" class="logo">Outer<span>Pedia</span></a>
+      <div class="nav-search">
+        <input type="text" placeholder="Cari perlengkapan outdoor..." />
+        <button class="btn-search"><i class="fa fa-search"></i></button>
+      </div>
+      <div class="nav-actions">
+        <a href="cart.html" class="nav-icon" style="color:var(--rose)">
+          <i class="fa fa-shopping-cart"></i>
+          <span class="badge" id="cartBadge">0</span>
+        </a>
+        <a href="#" class="nav-icon"><i class="fa fa-bell"></i></a>
+        <a href="profile.html" class="nav-user">
+          <div class="avatar-sm"><i class="fa fa-user"></i></div>
+          <span>Akun</span>
+        </a>
+      </div>
+    </div>
+    <div class="navbar-cats">
+      <a href="../index.html" style="color:var(--gray);font-size:13px;display:flex;align-items:center;gap:6px;">
+        <i class="fa fa-home" style="color:var(--rose)"></i> Beranda
+      </a>
+      <span style="color:var(--border);padding:0 8px">/</span>
+      <span style="color:var(--white);font-size:13px;">Keranjang</span>
+    </div>
+  </nav>
+
+  <!-- PAGE HERO -->
+  <div class="page-hero">
+    <div class="container">
+      <h1><i class="fa fa-shopping-cart"></i> Keranjang Belanja</h1>
+      <p id="cartSubtitle">Loading...</p>
+    </div>
+  </div>
+
+  <!-- CART CONTENT -->
+  <div class="container">
+    <div class="cart-layout">
+      <!-- LEFT: Items -->
+      <div>
+        <div class="cart-panel">
+          <div class="cart-panel-header">
+            <label class="check-all">
+              <input type="checkbox" id="checkAll" onchange="toggleAll(this.checked)" checked />
+              Pilih Semua
+            </label>
+            <span style="font-size:13px;color:var(--gray)" id="selectedInfo"></span>
+          </div>
+          <div id="cartContainer"></div>
+        </div>
+      </div>
+
+      <!-- RIGHT: Summary -->
+      <div>
+        <div class="cart-summary">
+          <h3>Ringkasan Belanja</h3>
+          <div class="summary-row">
+            <span class="label">Total <span id="summaryCount"></span></span>
+            <span class="value" id="summaryTotal">-</span>
+          </div>
+          <div class="summary-row">
+            <span class="label">Ongkos Kirim</span>
+            <span class="value" id="summaryShipping" style="color:#2ecc71">-</span>
+          </div>
+          <div class="promo-input">
+            <div class="promo-input-row">
+              <input type="text" placeholder="Kode Promo" id="promoInput" />
+              <button class="btn-apply" onclick="applyPromo()">Pakai</button>
+            </div>
+          </div>
+          <div class="summary-row total">
+            <span>Total Pembayaran</span>
+            <span id="summaryGrand">-</span>
+          </div>
+          <button class="btn-checkout" onclick="checkout()">
+            <i class="fa fa-bolt"></i> Beli Sekarang
+          </button>
+          <p class="summary-note">
+            <i class="fa fa-shield-alt" style="color:var(--rose)"></i>
+            Transaksi dijamin aman oleh OuterPedia
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- RECOMMENDATIONS -->
+    <div class="reco-section">
+      <div class="section-header">
+        <h2>Rekomendasi Untukmu</h2>
+        <a href="../index.html" class="see-all">Lihat Semua <i class="fa fa-chevron-right"></i></a>
+      </div>
+      <div class="products-row" id="recoProducts"></div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast"></div>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/cart.js"></script>
+  <script>
+    function applyPromo() {
+      const code = document.getElementById("promoInput").value.trim().toUpperCase();
+      if (code === "OUTER25") {
+        showToast('<i class="fa fa-tag" style="color:var(--rose)"></i> Promo OUTER25 berhasil! Diskon 25% diterapkan.');
+      } else if (code) {
+        showToast('<i class="fa fa-times" style="color:orange"></i> Kode promo tidak valid.');
+      }
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      // Add some sample items if cart is empty
+      if (cart.length === 0) {
+        cart.push({ id: 1, qty: 1, checked: true });
+        cart.push({ id: 4, qty: 2, checked: true });
+        saveCart();
+      }
+      renderCartPage();
+
+      // Update subtitle
+      const sub = document.getElementById("cartSubtitle");
+      if (sub) sub.textContent = `${cart.length} produk di keranjangmu`;
+
+      // Render reco
+      const reco = document.getElementById("recoProducts");
+      if (reco) {
+        reco.innerHTML = PRODUCTS.slice(4, 10).map(p => createProductCard(p)).join("");
+      }
+    });
+  </script>
+  <script>
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      if (!el) return;
+      el.innerHTML = msg;
+      el.classList.add("show");
+      clearTimeout(el._timeout);
+      el._timeout = setTimeout(() => el.classList.remove("show"), 3000);
+    }
+  </script>
+</body>
+</html>

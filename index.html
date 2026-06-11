@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OuterPedia – Perlengkapan Outdoor Terlengkap</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+
+  <!-- TOP BAR -->
+  <div class="topbar">
+    <span><i class="fa fa-tag"></i> Gratis Ongkir + Promo Spesial Belanja di Aplikasi &rarr;</span>
+    <div class="topbar-links">
+      <a href="#">Tentang OuterPedia</a>
+      <a href="#">Seller Center</a>
+      <a href="#">Promo</a>
+      <a href="#">OuterPedia Care</a>
+    </div>
+  </div>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="navbar-inner">
+      <a href="index.html" class="logo">Outer<span>Pedia</span></a>
+      <div class="nav-search">
+        <input type="text" placeholder="Cari perlengkapan outdoor..." id="searchInput" />
+        <button class="btn-search" onclick="handleSearch()"><i class="fa fa-search"></i></button>
+      </div>
+      <div class="nav-actions">
+        <a href="pages/cart.html" class="nav-icon" id="cartBtn">
+          <i class="fa fa-shopping-cart"></i>
+          <span class="badge" id="cartBadge">0</span>
+        </a>
+        <a href="#" class="nav-icon"><i class="fa fa-bell"></i></a>
+        <a href="#" class="nav-icon"><i class="fa fa-envelope"></i></a>
+        <a href="pages/profile.html" class="nav-user">
+          <div class="avatar-sm"><i class="fa fa-user"></i></div>
+          <span>Masuk</span>
+        </a>
+      </div>
+    </div>
+    <div class="navbar-cats">
+      <button class="btn-kategori" onclick="toggleCategory()"><i class="fa fa-bars"></i> Kategori</button>
+      <div class="cat-links">
+        <a href="#"><i class="fa fa-tent"></i> Tenda &amp; Shelter</a>
+        <a href="#"><i class="fa fa-hiking"></i> Hiking</a>
+        <a href="#"><i class="fa fa-mountain"></i> Climbing</a>
+        <a href="#"><i class="fa fa-water"></i> Water Sports</a>
+        <a href="#"><i class="fa fa-compass"></i> Navigasi</a>
+        <a href="#"><i class="fa fa-fire"></i> Survival</a>
+        <a href="#"><i class="fa fa-tshirt"></i> Pakaian</a>
+        <a href="#"><i class="fa fa-camera"></i> Aksesoris</a>
+      </div>
+    </div>
+    <!-- Category Dropdown -->
+    <div class="cat-dropdown" id="catDropdown">
+      <ul>
+        <li><a href="#"><i class="fa fa-tent"></i> Tenda &amp; Shelter</a></li>
+        <li><a href="#"><i class="fa fa-hiking"></i> Sepatu Hiking</a></li>
+        <li><a href="#"><i class="fa fa-mountain"></i> Peralatan Climbing</a></li>
+        <li><a href="#"><i class="fa fa-fire"></i> Survival Gear</a></li>
+        <li><a href="#"><i class="fa fa-water"></i> Water Sports</a></li>
+        <li><a href="#"><i class="fa fa-compass"></i> Navigasi &amp; GPS</a></li>
+        <li><a href="#"><i class="fa fa-tshirt"></i> Pakaian Outdoor</a></li>
+        <li><a href="#"><i class="fa fa-camera"></i> Kamera &amp; Aksesoris</a></li>
+        <li><a href="#"><i class="fa fa-bolt"></i> Lampu &amp; Power Bank</a></li>
+        <li><a href="#"><i class="fa fa-utensils"></i> Peralatan Masak Camping</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- HERO BANNER -->
+  <section class="hero">
+    <div class="hero-slides" id="heroSlides">
+      <div class="hero-slide active" style="background: linear-gradient(135deg, #0a0a0a 0%, #1a0505 60%, #2d0a0a 100%);">
+        <div class="hero-content">
+          <span class="hero-tag">NEW ARRIVAL</span>
+          <h1>Jelajahi Alam<br/><span>Tanpa Batas</span></h1>
+          <p>Perlengkapan outdoor premium untuk petualangan terbaik Anda. Kualitas terjamin, harga terjangkau.</p>
+          <div class="hero-btns">
+            <button class="btn-primary" onclick="scrollToProducts()">Belanja Sekarang</button>
+            <button class="btn-outline">Lihat Katalog</button>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="hero-img-wrapper">
+            <img src="https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?w=600&q=80" alt="Camping" />
+          </div>
+          <div class="hero-badge">
+            <span class="badge-num">50%</span>
+            <span class="badge-txt">OFF</span>
+          </div>
+        </div>
+      </div>
+      <div class="hero-slide" style="background: linear-gradient(135deg, #0a0a0a 0%, #150520 60%, #0a0a1a 100%);">
+        <div class="hero-content">
+          <span class="hero-tag">BEST SELLER</span>
+          <h1>Puncak Menanti<br/><span>Gear Siapmu?</span></h1>
+          <p>Temukan tenda, ransel, dan sepatu hiking terbaik dari brand ternama dunia.</p>
+          <div class="hero-btns">
+            <button class="btn-primary" onclick="scrollToProducts()">Cari Gear</button>
+            <button class="btn-outline">Flash Sale</button>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="hero-img-wrapper">
+            <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=600&q=80" alt="Mountain" />
+          </div>
+          <div class="hero-badge">
+            <span class="badge-num">NEW</span>
+            <span class="badge-txt">2025</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-dots" id="heroDots">
+      <span class="dot active" onclick="goSlide(0)"></span>
+      <span class="dot" onclick="goSlide(1)"></span>
+    </div>
+  </section>
+
+  <!-- STATS BAR -->
+  <div class="stats-bar">
+    <div class="stat"><i class="fa fa-truck"></i><div><strong>Gratis Ongkir</strong><span>Min. Rp0</span></div></div>
+    <div class="stat"><i class="fa fa-shield-alt"></i><div><strong>Garansi Resmi</strong><span>100% Original</span></div></div>
+    <div class="stat"><i class="fa fa-undo"></i><div><strong>Easy Return</strong><span>30 Hari Retur</span></div></div>
+    <div class="stat"><i class="fa fa-headset"></i><div><strong>CS 24/7</strong><span>Siap Membantu</span></div></div>
+  </div>
+
+  <!-- KATEGORI VISUAL -->
+  <section class="section" id="kategoris">
+    <div class="container">
+      <div class="section-header">
+        <h2>Kategori Populer</h2>
+        <a href="#" class="see-all">Lihat Semua <i class="fa fa-chevron-right"></i></a>
+      </div>
+      <div class="cat-grid">
+        <a href="#" class="cat-card" style="--bg:url('https://images.unsplash.com/photo-1478827536114-da961b7f86d2?w=400&q=80')">
+          <div class="cat-overlay"></div>
+          <i class="fa fa-tent"></i>
+          <span>Tenda</span>
+        </a>
+        <a href="#" class="cat-card" style="--bg:url('https://images.unsplash.com/photo-1551698618-1dfe5d97d256?w=400&q=80')">
+          <div class="cat-overlay"></div>
+          <i class="fa fa-hiking"></i>
+          <span>Sepatu Hiking</span>
+        </a>
+        <a href="#" class="cat-card" style="--bg:url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=400&q=80')">
+          <div class="cat-overlay"></div>
+          <i class="fa fa-mountain"></i>
+          <span>Climbing</span>
+        </a>
+        <a href="#" class="cat-card" style="--bg:url('https://images.unsplash.com/photo-1524146128017-b9dd0bfd2778?w=400&q=80')">
+          <div class="cat-overlay"></div>
+          <i class="fa fa-backpack"></i>
+          <span>Ransel</span>
+        </a>
+        <a href="#" class="cat-card" style="--bg:url('https://images.unsplash.com/photo-1563299796-17596ed6b017?w=400&q=80')">
+          <div class="cat-overlay"></div>
+          <i class="fa fa-fire"></i>
+          <span>Survival</span>
+        </a>
+        <a href="#" class="cat-card" style="--bg:url('https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=400&q=80')">
+          <div class="cat-overlay"></div>
+          <i class="fa fa-water"></i>
+          <span>Water Sports</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FLASH SALE -->
+  <section class="flash-sale-section">
+    <div class="container">
+      <div class="flash-header">
+        <div class="flash-title">
+          <i class="fa fa-bolt"></i>
+          <h2>FLASH SALE</h2>
+        </div>
+        <div class="flash-timer">
+          <span>Berakhir dalam:</span>
+          <div class="timer">
+            <div class="time-block"><span id="hours">08</span><small>Jam</small></div>
+            <div class="colon">:</div>
+            <div class="time-block"><span id="minutes">45</span><small>Menit</small></div>
+            <div class="colon">:</div>
+            <div class="time-block"><span id="seconds">30</span><small>Detik</small></div>
+          </div>
+        </div>
+        <a href="#" class="see-all">Lihat Semua <i class="fa fa-chevron-right"></i></a>
+      </div>
+      <div class="products-row" id="flashSaleProducts"></div>
+    </div>
+  </section>
+
+  <!-- BANNER PROMO STRIP -->
+  <section class="promo-strip">
+    <div class="container">
+      <div class="promo-cards">
+        <div class="promo-card" style="background: linear-gradient(135deg, #b5103c, #7a0a28)">
+          <div>
+            <h3>Member Baru</h3>
+            <p>Diskon 25% untuk pembelian pertama</p>
+          </div>
+          <button class="btn-white">Daftar</button>
+        </div>
+        <div class="promo-card" style="background: linear-gradient(135deg, #1a1a1a, #2d0a0a)">
+          <div>
+            <h3>Gratis Ongkir</h3>
+            <p>Tanpa minimum belanja via App</p>
+          </div>
+          <button class="btn-rose">Download</button>
+        </div>
+        <div class="promo-card" style="background: linear-gradient(135deg, #0d0d0d, #1a0a1a)">
+          <div>
+            <h3>Official Store</h3>
+            <p>Brand resmi bergaransi 100%</p>
+          </div>
+          <button class="btn-rose">Jelajahi</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRODUK UNGGULAN -->
+  <section class="section" id="products">
+    <div class="container">
+      <div class="section-header">
+        <h2>Produk Unggulan</h2>
+        <div class="filter-tabs">
+          <button class="tab active" onclick="filterProducts('all', this)">Semua</button>
+          <button class="tab" onclick="filterProducts('tent', this)">Tenda</button>
+          <button class="tab" onclick="filterProducts('hiking', this)">Hiking</button>
+          <button class="tab" onclick="filterProducts('survival', this)">Survival</button>
+          <button class="tab" onclick="filterProducts('apparel', this)">Pakaian</button>
+        </div>
+      </div>
+      <div class="products-grid" id="mainProducts"></div>
+      <div class="load-more-wrap">
+        <button class="btn-load-more" onclick="loadMore()"><i class="fa fa-refresh"></i> Muat Lebih Banyak</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- BRAND STRIP -->
+  <section class="brands-section">
+    <div class="container">
+      <h3>Brand Resmi</h3>
+      <div class="brands-list">
+        <div class="brand-item">THE NORTH FACE</div>
+        <div class="brand-item">OSPREY</div>
+        <div class="brand-item">BLACK DIAMOND</div>
+        <div class="brand-item">SALOMON</div>
+        <div class="brand-item">COLUMBIA</div>
+        <div class="brand-item">DEUTER</div>
+        <div class="brand-item">MSR</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="logo footer-logo">Outer<span>Pedia</span></a>
+          <p>Platform perlengkapan outdoor terpercaya. Dari hutan hingga puncak, kami siapkan semua yang kamu butuhkan.</p>
+          <div class="social-links">
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-facebook"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-youtube"></i></a>
+            <a href="#"><i class="fab fa-tiktok"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>OuterPedia</h4>
+          <ul>
+            <li><a href="#">Tentang Kami</a></li>
+            <li><a href="#">Karir</a></li>
+            <li><a href="#">Blog & Tips Outdoor</a></li>
+            <li><a href="#">Affiliate Program</a></li>
+            <li><a href="#">Promo Hari Ini</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Belanja</h4>
+          <ul>
+            <li><a href="#">Tagihan &amp; Top Up</a></li>
+            <li><a href="#">COD Tersedia</a></li>
+            <li><a href="#">Bebas Ongkir</a></li>
+            <li><a href="#">Flash Sale</a></li>
+          </ul>
+          <h4 style="margin-top:1.5rem">Jual</h4>
+          <ul>
+            <li><a href="#">Daftar Seller</a></li>
+            <li><a href="#">Pusat Edukasi Seller</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Keamanan</h4>
+          <div class="security-badges">
+            <div class="sec-badge">🔒 PCI DSS Compliant</div>
+            <div class="sec-badge">✅ ISO 27001</div>
+            <div class="sec-badge">🛡️ Privacy Certified</div>
+          </div>
+          <h4 style="margin-top:1.5rem">Download App</h4>
+          <div class="app-badges">
+            <a href="#" class="app-badge"><i class="fab fa-google-play"></i> Google Play</a>
+            <a href="#" class="app-badge"><i class="fab fa-apple"></i> App Store</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 PT OuterPedia Indonesia. All Rights Reserved.</span>
+        <div>
+          <a href="#">Syarat &amp; Ketentuan</a>
+          <a href="#">Kebijakan Privasi</a>
+          <a href="#">Indonesia</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- TOAST NOTIFICATION -->
+  <div class="toast" id="toast"></div>
+
+  <!-- SCRIPTS -->
+  <script src="js/data.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

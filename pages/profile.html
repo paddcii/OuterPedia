@@ -1,0 +1,444 @@
+ <!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Profil Saya – OuterPedia</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/components.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+
+  <!-- TOP BAR -->
+  <div class="topbar">
+    <span><i class="fa fa-tag"></i> Gratis Ongkir + Promo Spesial Belanja di Aplikasi &rarr;</span>
+    <div class="topbar-links">
+      <a href="#">Tentang OuterPedia</a>
+      <a href="#">Seller Center</a>
+      <a href="#">Promo</a>
+    </div>
+  </div>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="navbar-inner">
+      <a href="../index.html" class="logo">Outer<span>Pedia</span></a>
+      <div class="nav-search">
+        <input type="text" placeholder="Cari perlengkapan outdoor..." />
+        <button class="btn-search"><i class="fa fa-search"></i></button>
+      </div>
+      <div class="nav-actions">
+        <a href="cart.html" class="nav-icon">
+          <i class="fa fa-shopping-cart"></i>
+          <span class="badge" id="cartBadge">0</span>
+        </a>
+        <a href="#" class="nav-icon"><i class="fa fa-bell"></i></a>
+        <a href="profile.html" class="nav-user" style="color:var(--rose)">
+          <div class="avatar-sm"><i class="fa fa-user"></i></div>
+          <span>pdlahh</span>
+        </a>
+      </div>
+    </div>
+    <div class="navbar-cats">
+      <a href="../index.html" style="color:var(--gray);font-size:13px;display:flex;align-items:center;gap:6px;">
+        <i class="fa fa-home" style="color:var(--rose)"></i> Beranda
+      </a>
+      <span style="color:var(--border);padding:0 8px">/</span>
+      <span style="color:var(--white);font-size:13px;">Profil Saya</span>
+    </div>
+  </nav>
+
+  <!-- PROFILE CONTENT -->
+  <div class="container">
+    <div class="profile-layout">
+
+      <!-- SIDEBAR -->
+      <aside class="profile-sidebar">
+        <div class="profile-user">
+          <div class="profile-avatar"><i class="fa fa-user"></i></div>
+          <div class="profile-user-info">
+            <h4>pdlahh yareez</h4>
+            <span>Member sejak 2024</span>
+          </div>
+        </div>
+        <div class="profile-plus">
+          <strong>OUTER+</strong> Nikmati Gratis Ongkir Tiap Hari!
+        </div>
+        <div class="wallet-row">
+          <div class="wallet-item">
+            <label>OuterPay</label>
+            <strong>Rp7.447</strong>
+          </div>
+          <div class="wallet-item">
+            <label>OuterCard</label>
+            <a href="#">Daftar</a>
+          </div>
+          <div class="wallet-item">
+            <label>Saldo</label>
+            <strong>Rp0</strong>
+          </div>
+        </div>
+
+        <div class="sidebar-nav-section">
+          <div class="sidebar-nav-label">Kotak Masuk</div>
+          <div class="sidebar-nav-item" onclick="scrollToSection('chat')">
+            <span><i class="fa fa-comment-dots"></i> Chat</span>
+            <i class="fa fa-chevron-right nav-arrow"></i>
+          </div>
+          <div class="sidebar-nav-item">
+            <span><i class="fa fa-star"></i> Ulasan</span>
+            <i class="fa fa-chevron-right nav-arrow"></i>
+          </div>
+          <div class="sidebar-nav-item">
+            <span><i class="fa fa-headset"></i> Pesan Bantuan</span>
+            <i class="fa fa-chevron-right nav-arrow"></i>
+          </div>
+        </div>
+
+        <div class="sidebar-divider"></div>
+
+        <div class="sidebar-nav-section">
+          <div class="sidebar-nav-label">Pembelian</div>
+          <div class="sidebar-nav-item" onclick="switchTab('transactions')">
+            <span><i class="fa fa-clock"></i> Menunggu Pembayaran</span>
+            <i class="fa fa-chevron-right nav-arrow"></i>
+          </div>
+          <div class="sidebar-nav-item" onclick="switchTab('transactions')">
+            <span><i class="fa fa-list"></i> Daftar Transaksi</span>
+            <i class="fa fa-chevron-right nav-arrow"></i>
+          </div>
+        </div>
+
+        <div class="sidebar-divider"></div>
+
+        <div class="sidebar-nav-section">
+          <div class="sidebar-nav-label">Profil Saya</div>
+          <div class="sidebar-nav-item active" onclick="switchTab('biodata')">
+            <span><i class="fa fa-user-circle"></i> Biodata Diri</span>
+            <i class="fa fa-chevron-right nav-arrow"></i>
+          </div>
+          <div class="sidebar-nav-item" onclick="switchTab('addresses')">
+            <span><i class="fa fa-map-marker-alt"></i> Daftar Alamat</span>
+            <i class="fa fa-chevron-right nav-arrow"></i>
+          </div>
+          <div class="sidebar-nav-item" onclick="switchTab('payment')">
+            <span><i class="fa fa-credit-card"></i> Pembayaran</span>
+            <i class="fa fa-chevron-right nav-arrow"></i>
+          </div>
+          <div class="sidebar-nav-item" onclick="switchTab('security')">
+            <span><i class="fa fa-shield-alt"></i> Keamanan</span>
+            <i class="fa fa-chevron-right nav-arrow"></i>
+          </div>
+          <div class="sidebar-nav-item">
+            <span><i class="fa fa-heart"></i> Wishlist</span>
+            <i class="fa fa-chevron-right nav-arrow"></i>
+          </div>
+          <div class="sidebar-nav-item">
+            <span><i class="fa fa-store"></i> Toko Favorit</span>
+            <i class="fa fa-chevron-right nav-arrow"></i>
+          </div>
+        </div>
+      </aside>
+
+      <!-- MAIN CONTENT -->
+      <main class="profile-main">
+        <!-- TABS NAV -->
+        <div class="profile-tabs-nav">
+          <button class="profile-tab-btn active" onclick="switchTab('biodata', this)">Biodata Diri</button>
+          <button class="profile-tab-btn" onclick="switchTab('addresses', this)">Alamat</button>
+          <button class="profile-tab-btn" onclick="switchTab('payment', this)">Pembayaran</button>
+          <button class="profile-tab-btn" onclick="switchTab('transactions', this)">Transaksi</button>
+          <button class="profile-tab-btn" onclick="switchTab('security', this)">Keamanan</button>
+        </div>
+
+        <!-- TAB: BIODATA -->
+        <div class="profile-tab-content active" id="tab-biodata">
+          <h2><i class="fa fa-user-circle" style="color:var(--rose)"></i> Ubah Biodata Diri</h2>
+
+          <div class="form-avatar-row">
+            <div class="form-avatar-preview">
+              <i class="fa fa-user"></i>
+            </div>
+            <div>
+              <p>Format: JPG, JPEG, PNG. Maks. 10MB</p>
+              <button class="btn-upload"><i class="fa fa-camera"></i> Pilih Foto</button>
+            </div>
+          </div>
+
+          <div class="form-section">
+            <h3>Data Pribadi</h3>
+            <div class="form-grid">
+              <div class="form-group">
+                <label>Nama Lengkap</label>
+                <input type="text" value="pdlahh yareez" />
+              </div>
+              <div class="form-group">
+                <label>Tanggal Lahir</label>
+                <input type="date" value="2000-04-17" />
+              </div>
+              <div class="form-group">
+                <label>Jenis Kelamin</label>
+                <select>
+                  <option value="">Pilih Jenis Kelamin</option>
+                  <option>Laki-laki</option>
+                  <option>Perempuan</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-section">
+            <h3>Kontak</h3>
+            <div class="form-grid">
+              <div class="form-group">
+                <label>Email</label>
+                <div class="field-with-badge">
+                  <input type="email" value="p****@gmail.com" />
+                  <span class="verified-badge">Terverifikasi</span>
+                </div>
+              </div>
+              <div class="form-group">
+                <label>Nomor HP</label>
+                <div class="field-with-badge">
+                  <input type="tel" value="08*********" />
+                  <span class="verified-badge">Terverifikasi</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-section">
+            <h3>Safe Mode</h3>
+            <div class="toggle-row">
+              <div>
+                <div class="toggle-label">Aktifkan Safe Mode</div>
+                <div class="toggle-desc">Fitur ini akan otomatis menyaring hasil pencarian sesuai kebijakan dan batasan usia pengguna</div>
+              </div>
+              <label class="toggle-switch">
+                <input type="checkbox" checked />
+                <span class="toggle-slider"></span>
+              </label>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button class="btn-save" onclick="saveProfile()"><i class="fa fa-save"></i> Simpan Perubahan</button>
+            <button class="btn-secondary-action"><i class="fa fa-key"></i> Buat Kata Sandi</button>
+          </div>
+        </div>
+
+        <!-- TAB: ADDRESSES -->
+        <div class="profile-tab-content" id="tab-addresses">
+          <h2><i class="fa fa-map-marked-alt" style="color:var(--rose)"></i> Daftar Alamat</h2>
+          <div style="display:flex;justify-content:flex-end;margin-bottom:16px;">
+            <button class="btn-save" onclick="showToast('<i class=\'fa fa-map-marker-alt\' style=\'color:var(--rose)\'></i> Form tambah alamat dibuka')">
+              <i class="fa fa-plus"></i> Tambah Alamat
+            </button>
+          </div>
+          <div style="background:var(--dark3);border:1px solid var(--border);border-radius:var(--radius);padding:20px;">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:16px;">
+              <div>
+                <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">
+                  <strong>pdlahh yareez</strong>
+                  <span style="background:var(--rose);color:#fff;font-size:10px;padding:2px 8px;border-radius:4px;font-weight:700">UTAMA</span>
+                </div>
+                <div style="color:var(--gray);font-size:13px;line-height:1.6;">
+                  <div>08xx-xxxx-xxxx</div>
+                  <div>Jl. Contoh Alamat No. 123, RT 01/02</div>
+                  <div>Depok, Jawa Barat, 16400</div>
+                </div>
+              </div>
+              <div style="display:flex;gap:8px;">
+                <button class="btn-secondary-action" style="padding:6px 14px;font-size:12px;">Edit</button>
+                <button class="btn-secondary-action" style="padding:6px 14px;font-size:12px;color:var(--rose);">Hapus</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB: PAYMENT -->
+        <div class="profile-tab-content" id="tab-payment">
+          <h2><i class="fa fa-credit-card" style="color:var(--rose)"></i> Metode Pembayaran</h2>
+          <div style="display:grid;gap:12px;">
+            <div style="background:var(--dark3);border:1px solid var(--border);border-radius:var(--radius);padding:16px;display:flex;align-items:center;justify-content:space-between;">
+              <div style="display:flex;align-items:center;gap:12px;">
+                <div style="width:48px;height:32px;background:linear-gradient(135deg,var(--rose),var(--rose-dim));border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:18px;">💳</div>
+                <div>
+                  <div style="font-weight:600;font-size:14px;">OuterPay</div>
+                  <div style="color:var(--gray);font-size:12px;">Saldo: Rp7.447</div>
+                </div>
+              </div>
+              <button class="btn-save" style="padding:8px 16px;font-size:12px;">Top Up</button>
+            </div>
+            <div style="background:var(--dark3);border:1px solid var(--border);border-radius:var(--radius);padding:16px;display:flex;align-items:center;justify-content:space-between;">
+              <div style="display:flex;align-items:center;gap:12px;">
+                <div style="width:48px;height:32px;background:var(--dark4);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:18px;">🏦</div>
+                <div>
+                  <div style="font-weight:600;font-size:14px;">Rekening Bank</div>
+                  <div style="color:var(--gray);font-size:12px;">Belum ada rekening terdaftar</div>
+                </div>
+              </div>
+              <button class="btn-secondary-action" style="padding:8px 16px;font-size:12px;">Tambah</button>
+            </div>
+            <div style="background:var(--dark3);border:1px solid var(--border);border-radius:var(--radius);padding:16px;display:flex;align-items:center;justify-content:space-between;">
+              <div style="display:flex;align-items:center;gap:12px;">
+                <div style="width:48px;height:32px;background:var(--dark4);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:18px;">💰</div>
+                <div>
+                  <div style="font-weight:600;font-size:14px;">Bayar di Tempat (COD)</div>
+                  <div style="color:#2ecc71;font-size:12px;">Tersedia di areamu</div>
+                </div>
+              </div>
+              <span style="color:#2ecc71;font-size:13px;font-weight:600;">Aktif</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB: TRANSACTIONS -->
+        <div class="profile-tab-content" id="tab-transactions">
+          <h2><i class="fa fa-receipt" style="color:var(--rose)"></i> Daftar Transaksi</h2>
+          <div class="transaction-filter">
+            <button class="tab active">Semua</button>
+            <button class="tab" onclick="activateTab(this)">Belum Bayar</button>
+            <button class="tab" onclick="activateTab(this)">Diproses</button>
+            <button class="tab" onclick="activateTab(this)">Dikirim</button>
+            <button class="tab" onclick="activateTab(this)">Selesai</button>
+            <button class="tab" onclick="activateTab(this)">Dibatalkan</button>
+          </div>
+          <div id="transactionList"></div>
+        </div>
+
+        <!-- TAB: SECURITY -->
+        <div class="profile-tab-content" id="tab-security">
+          <h2><i class="fa fa-shield-alt" style="color:var(--rose)"></i> Keamanan Akun</h2>
+          <div style="display:grid;gap:12px;">
+            <div style="background:var(--dark3);border:1px solid var(--border);border-radius:var(--radius);padding:20px;display:flex;justify-content:space-between;align-items:center;">
+              <div>
+                <div style="font-weight:600;margin-bottom:4px;display:flex;align-items:center;gap:8px;">
+                  <i class="fa fa-lock" style="color:var(--rose)"></i> Kata Sandi
+                </div>
+                <div style="color:var(--gray);font-size:13px;">Ubah kata sandi akun kamu secara berkala</div>
+              </div>
+              <button class="btn-secondary-action" style="padding:8px 20px;font-size:13px;">Ubah</button>
+            </div>
+            <div style="background:var(--dark3);border:1px solid var(--border);border-radius:var(--radius);padding:20px;display:flex;justify-content:space-between;align-items:center;">
+              <div>
+                <div style="font-weight:600;margin-bottom:4px;display:flex;align-items:center;gap:8px;">
+                  <i class="fa fa-fingerprint" style="color:var(--rose)"></i> PIN OuterPedia
+                </div>
+                <div style="color:var(--gray);font-size:13px;">Gunakan PIN untuk konfirmasi transaksi</div>
+              </div>
+              <button class="btn-secondary-action" style="padding:8px 20px;font-size:13px;">Buat PIN</button>
+            </div>
+            <div style="background:var(--dark3);border:1px solid var(--border);border-radius:var(--radius);padding:20px;display:flex;justify-content:space-between;align-items:center;">
+              <div>
+                <div style="font-weight:600;margin-bottom:4px;display:flex;align-items:center;gap:8px;">
+                  <i class="fa fa-mobile-alt" style="color:var(--rose)"></i> Verifikasi Dua Langkah
+                </div>
+                <div style="color:var(--gray);font-size:13px;">Aktifkan 2FA untuk keamanan ekstra</div>
+              </div>
+              <label class="toggle-switch">
+                <input type="checkbox" />
+                <span class="toggle-slider"></span>
+              </label>
+            </div>
+            <div style="background:var(--dark3);border:1px solid var(--border);border-radius:var(--radius);padding:20px;display:flex;justify-content:space-between;align-items:center;">
+              <div>
+                <div style="font-weight:600;margin-bottom:4px;display:flex;align-items:center;gap:8px;">
+                  <i class="fa fa-sign-out-alt" style="color:var(--rose)"></i> Keluar dari Semua Perangkat
+                </div>
+                <div style="color:var(--gray);font-size:13px;">Sesi aktif di 1 perangkat</div>
+              </div>
+              <button class="btn-secondary-action" style="padding:8px 20px;font-size:13px;color:var(--rose);">Keluar</button>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- FOOTER minimal -->
+  <footer style="background:var(--dark);border-top:1px solid var(--border);padding:20px 0;margin-top:24px;">
+    <div class="container" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--gray);">
+      <span>&copy; 2025 PT OuterPedia Indonesia. All Rights Reserved.</span>
+      <div style="display:flex;gap:16px;">
+        <a href="#" style="color:var(--gray)">Syarat &amp; Ketentuan</a>
+        <a href="#" style="color:var(--gray)">Kebijakan Privasi</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast"></div>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/cart.js"></script>
+  <script>
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      if (!el) return;
+      el.innerHTML = msg;
+      el.classList.add("show");
+      clearTimeout(el._timeout);
+      el._timeout = setTimeout(() => el.classList.remove("show"), 3000);
+    }
+
+    function switchTab(name, btn) {
+      // Hide all
+      document.querySelectorAll(".profile-tab-content").forEach(t => t.classList.remove("active"));
+      document.querySelectorAll(".profile-tab-btn").forEach(b => b.classList.remove("active"));
+      document.querySelectorAll(".sidebar-nav-item").forEach(b => b.classList.remove("active"));
+      // Show target
+      const tab = document.getElementById("tab-" + name);
+      if (tab) tab.classList.add("active");
+      if (btn) btn.classList.add("active");
+    }
+
+    function activateTab(el) {
+      document.querySelectorAll(".transaction-filter .tab").forEach(t => t.classList.remove("active"));
+      el.classList.add("active");
+    }
+
+    function saveProfile() {
+      showToast('<i class="fa fa-check-circle" style="color:#2ecc71"></i> Biodata berhasil disimpan!');
+    }
+
+    function renderTransactions() {
+      const list = document.getElementById("transactionList");
+      if (!list) return;
+      const transactions = [
+        { id: "INV-2025061201", store: "AlpineGear Official", date: "12 Jun 2025", status: "success", product: PRODUCTS[0], total: 899000 },
+        { id: "INV-2025060305", store: "SurvivalDepot", date: "3 Jun 2025", status: "pending", product: PRODUCTS[3], total: 185000 },
+        { id: "INV-2025052289", store: "TrailMaster Store", date: "22 Mei 2025", status: "success", product: PRODUCTS[1], total: 675000 },
+      ];
+      list.innerHTML = transactions.map(t => `
+        <div class="transaction-item">
+          <div class="transaction-header">
+            <div>
+              <div class="transaction-store"><i class="fa fa-store" style="color:var(--rose);margin-right:6px;"></i>${t.store}</div>
+              <div class="transaction-date">${t.id} · ${t.date}</div>
+            </div>
+            <span class="transaction-status status-${t.status}">${t.status === 'success' ? 'Selesai' : t.status === 'pending' ? 'Menunggu Pembayaran' : 'Dibatalkan'}</span>
+          </div>
+          <div class="transaction-items">
+            <div class="t-img"><img src="${t.product.image}" alt=""/></div>
+            <div class="t-name">${t.product.name}</div>
+          </div>
+          <div class="transaction-footer">
+            <div>
+              <div class="t-total-label">Total Pembayaran</div>
+              <div class="t-total">${formatPrice(t.total)}</div>
+            </div>
+            <button class="btn-reorder" onclick="showToast('<i class=\'fa fa-redo\' style=\'color:var(--rose)\'></i> Produk ditambahkan ke keranjang!')">Beli Lagi</button>
+          </div>
+        </div>`).join("");
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      updateCartBadge();
+      renderTransactions();
+    });
+  </script>
+</body>
+</html>
